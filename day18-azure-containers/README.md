@@ -222,25 +222,3 @@ az container delete \
 
 The ACR and managed identity can be retained for future practice.
 
-## Key Learnings
-
-- Built a custom Docker image locally.
-- Understood Docker image tagging and pushing.
-- Created and worked with Azure Container Registry.
-- Deployed a private container image using ACI.
-- Used User Assigned Managed Identity for registry authentication.
-- Understood AcrPull and resource-level RBAC.
-- Verified container deployment through logs, events and a browser.
-
-## AZ-104 Relevance
-
-This lab covers concepts related to:
-
-- Azure Container Registry
-- Azure Container Instances
-- Managed Identities
-- Azure RBAC
-- Resource permissions
-- Container deployment and troubleshooting
-
-The main takeaway was understanding how Azure resources authenticate with each other without requiring hardcoded credentials.
