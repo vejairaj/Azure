@@ -1,30 +1,21 @@
+@description('Azure deployment region')
 param location string = 'westus3'
+
+@description('Storage Account name')
 param storageAccountName string
+
+@description('Environment name')
 param environment string = 'dev'
 
-var storageSku = 'Standard_LRS'
+module storage './modules/storage.bicep' = {
+  name: 'storageDeployment'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
-  name: storageAccountName
-  location: location
-
-  sku: {
-    name: storageSku
-  }
-
-  kind: 'StorageV2'
-
-  tags: {
+  params: {
+    location: location
+    storageAccountName: storageAccountName
     environment: environment
-    project: 'day19-arm-bicep-lab'
-  }
-
-  properties: {
-    supportsHttpsTrafficOnly: true
-    minimumTlsVersion: 'TLS1_2'
-    allowBlobPublicAccess: false
   }
 }
 
-output accountName string = storageAccount.name
-output accountId string = storageAccount.id
+output accountName string = storage.outputs.accountName
+output accountId string = storage.outputs.accountId
